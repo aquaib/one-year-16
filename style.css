@@ -1,0 +1,347 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* BODY */
+body {
+  background: #ffc0cb;
+  padding: 20px;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* MENU */
+nav {
+  margin-bottom: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: 500;
+  color: black;
+}
+
+/* TÍTULO */
+h1 {
+  margin-bottom: 15px;
+}
+
+/* CONTADOR */
+.contador {
+  font-size: 1.4rem;
+  margin-bottom: 30px;
+}
+
+/* BOTÃO */
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: black;
+  color: white;
+  border-radius: 20px;
+  text-decoration: none;
+}
+
+/* ===================== */
+/* 📊 PROGRESSO */
+/* ===================== */
+
+.progress-container {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  gap: 5px;
+  z-index: 10;
+}
+
+.bar {
+  flex: 1;
+  height: 4px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  width: 0%;
+  background: white;
+}
+
+/* ===================== */
+/* 📱 STORIES */
+/* ===================== */
+
+.stories {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* scroll mais limpo */
+.stories {
+  scrollbar-width: none;
+}
+.stories::-webkit-scrollbar {
+  display: none;
+}
+
+/* CARD */
+.story {
+  min-width: 90%;
+  max-width: 420px;
+  background: white;
+  border-radius: 20px;
+  padding: 15px;
+  scroll-snap-align: center;
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  transition: transform 0.25s ease;
+}
+
+.story:active {
+  transform: scale(0.98);
+}
+
+/* TÍTULO */
+.story h2 {
+  margin-bottom: 10px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+/* IMAGENS */
+.grid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* POESIA */
+.poesia {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.3rem;
+  line-height: 1.6;
+  padding: 20px;
+}
+
+/* ===================== */
+/* 🔝 NAV FIXA */
+/* ===================== */
+
+.top-nav {
+  position: fixed;
+  top: 15px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 50;
+}
+
+.top-nav .nav-btn {
+  background: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  text-decoration: none;
+  color: black;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+  transition: 0.25s;
+}
+
+.top-nav .nav-btn:hover {
+  transform: scale(1.05);
+}
+
+/* ===================== */
+/* ⬅️➡️ SETAS */
+/* ===================== */
+
+.nav-arrows {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 15px;
+  transform: translateY(-50%);
+  z-index: 40;
+
+  pointer-events: none; /* 👈 evita bug de clique */
+}
+
+.nav-arrows button {
+  pointer-events: all;
+
+  background: rgba(255,255,255,0.7);
+  border: none;
+  font-size: 1.4rem;
+  padding: 10px 14px;
+  border-radius: 50%;
+  cursor: pointer;
+
+  backdrop-filter: blur(6px);
+
+  opacity: 0.6;
+  transition: 0.2s;
+}
+
+.nav-arrows button:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.nav-arrows button:active {
+  transform: scale(0.9);
+}
+
+/* ===================== */
+/* 💌 BOTÃO FINAL */
+/* ===================== */
+
+.btn-final {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 24px;
+  background: black;
+  color: white;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: 0.25s;
+}
+
+.btn-final:hover {
+  transform: scale(1.05);
+}
+
+/* ===================== */
+/* 💓 FAVICON FINAL */
+/* ===================== */
+
+.final-icon {
+  margin-top: 60px;
+  display: flex;
+  justify-content: center;
+}
+
+.final-icon img {
+  width: 140px;
+  height: 140px;
+  opacity: 0.95;
+
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* ===================== */
+/* 📱 MOBILE */
+/* ===================== */
+
+@media (max-width: 500px) {
+
+  .top-nav {
+    padding: 0 10px;
+  }
+
+  .top-nav .nav-btn {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+
+  .nav-arrows button {
+    font-size: 1.2rem;
+    padding: 8px 12px;
+  }
+
+  .poesia {
+    font-size: 1.1rem;
+  }
+}
+
+
+
+.gift-link {
+  font-size: 3rem;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+
+.gift-link:hover {
+  transform: scale(1.15) rotate(-5deg);
+}
+
+.presente-box {
+  width: 70%;
+  max-width: 310px;
+
+  margin: 60px auto;
+
+  padding: 30px 30px;
+
+  background: rgba(255,255,255,0.75);
+
+  border-radius: 30px;
+
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+
+  text-align: center;
+}
+
+.presente-texto {
+  font-size: 1.1rem;
+  line-height: 1.8;
+
+  color: #222;
+
+  margin-bottom: 20px;
+}
+
+.gift-link {
+  display: inline-block;
+
+  font-size: 3.2rem;
+
+  text-decoration: none;
+
+  transition: 0.3s ease;
+}
+
+.gift-link:hover {
+  transform: scale(1.15) rotate(-8deg);
+}
